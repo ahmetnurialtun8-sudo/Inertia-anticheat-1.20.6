@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "inertiaanticheat",
+  "version": "${version}",
+  "name": "Inertia AntiCheat (Unofficial 1.20.6 Build)",
+  "description": "Stop people from using unwanted mods on your server! Unofficial 1.20.6 port of Inertia AntiCheat by DiffuseHyperion.",
+  "authors": [
+    "DiffuseHyperion"
+  ],
+  "contact": {
+    "repo": "https://github.com/DiffuseHyperion/InertiaAntiCheat"
+  },
+  "license": "GPL-3.0",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "me.diffusehyperion.inertiaanticheat.client.InertiaAntiCheatClient"
+    ],
+    "main": [
+      "me.diffusehyperion.inertiaanticheat.InertiaAntiCheat"
+    ],
+    "server": [
+      "me.diffusehyperion.inertiaanticheat.server.InertiaAntiCheatServer"
+    ]
+  },
+  "mixins": [
+    "inertiaanticheat.mixins.json"
+  ],
+  "jars": [
+    {
+      "file": "META-INF/jars/fabric-permissions-api-0.3.1.jar"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "fabric": "*",
+    "minecraft": ">=1.20.6 <1.20.7"
+  }
+}

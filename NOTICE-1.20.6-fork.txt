@@ -1,0 +1,46 @@
+Inertia AntiCheat - unofficial Minecraft 1.20.6 build
+=====================================================
+
+This jar is a modified version (fork) of Inertia AntiCheat by DiffuseHyperion.
+Original project: https://github.com/DiffuseHyperion/InertiaAntiCheat
+Original license: GNU General Public License v3.0 (see LICENSE_InertiaAntiCheat)
+
+This build is NOT published, endorsed or supported by the original author.
+Please do not report bugs in this build to the original author.
+
+Changes made (2026-12-07), based on upstream tag 0.0.7.2:
+  * Ported the mod from Minecraft 1.20.2 to Minecraft 1.20.6
+    (Yarn 1.20.6+build.3, Fabric API 0.100.8+1.20.6, Java 21).
+  * Replaced the removed Fabric networking API used by 0.0.7.2
+    (ClientPlayNetworking.PlayChannelHandler / ServerPlayNetworking channel
+    registration) with the CustomPayload + PacketCodec + PayloadTypeRegistry
+    API introduced in Minecraft 1.20.5. The wire format of both mod list
+    packets is unchanged.
+  * Payload types are now registered once in the common initializer so an
+    integrated (singleplayer) server does not register them twice.
+  * fabric.mod.json: version is 0.0.7.2+1.20.6 and the Minecraft dependency is
+    now ">=1.20.6 <1.20.7" instead of ">=1.20.2".
+  * Bundled fabric-permissions-api is now 0.3.1. The old maven.lucko.me
+    repository that served 0.2-SNAPSHOT is gone, and the newer Maven Central
+    artifacts do not fit this Minecraft version: 0.4.x declares a Minecraft
+    1.21.6 requirement (Fabric Loader refuses to load it, so the mod dies with
+    NoClassDefFoundError: me/lucko/fabric/api/permissions/v0/Permissions as
+    soon as a player joins), 0.3.2 calls Entity#getCommandSource(ServerWorld),
+    which no longer exists in 1.20.6 (NoSuchMethodError on join), and 0.3.3
+    uses a 1.21 method as well. 0.3.1 calls only Entity#getCommandSource() and
+    CommandSource#hasPermissionLevel(int), both of which exist unchanged in
+    1.20.6. The "inertiaanticheat.bypass" permission keeps working the same
+    way.
+  * Build files updated to Gradle 8.8, Fabric Loom 1.7 and Java 21.
+
+No features were removed. Mod list transfer, blacklist, whitelist, hash
+checking, soft whitelist, E2EE, grace period and the bypass permission all
+behave as in 0.0.7.2.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+details.
